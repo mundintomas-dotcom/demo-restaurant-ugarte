@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Restaurant Ugarte · Pizzería y bodegón en Olivos</title>
+<meta name="description" content="Restaurant Ugarte, Gdor. Marcelino Ugarte 1874, Olivos. Empanadas, pizzas, milanesa napolitana con puré y cocina de bodegón. Salón, retiro y delivery. Todos los días mediodía y noche.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Archivo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{--red:#b3261e;--red2:#d63b2f;--mustard:#e8a33d;--dough:#e9b872;--dough2:#c98a3e;--paper:#fbf3e4;--paper2:#f2e4c9;--green:#2f5d3a;--ink:#26160f;--muted:#7a6656;--wa:#25d366}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;overflow-x:hidden}
+  body{font-family:Archivo,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  button{font-family:inherit}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+  .slab{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;line-height:.98;letter-spacing:-.005em}
+  h2{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;font-size:clamp(40px,6.6vw,80px);line-height:.98;margin-bottom:14px}
+  .r{color:var(--red)} .m{color:var(--mustard)}
+
+  #progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--mustard),var(--red));z-index:90}
+  .demo-bar{background:var(--ink);color:#e6d4bd;font-size:12.5px;text-align:center;padding:8px 12px}
+  .demo-bar b{color:var(--mustard)}
+  nav{position:sticky;top:0;z-index:50;background:var(--red);color:#fff;box-shadow:0 6px 0 var(--ink)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:10px}
+  .logo{text-decoration:none;line-height:1}
+  .logo b{font-family:"Alfa Slab One";font-weight:400;font-size:24px;display:block}
+  .logo small{font-size:10.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#ffd9a0}
+  .cart-btn{position:relative;display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--ink);border:0;border-radius:12px;padding:10px 14px;font-weight:900;font-size:14px;cursor:pointer;box-shadow:0 4px 0 var(--ink)}
+  .cart-btn .n{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:99px;background:var(--red);color:#fff;font-size:12px;padding:0 6px}
+  .cart-btn.bump{animation:bump .45s}
+  @keyframes bump{40%{transform:scale(1.18) rotate(-4deg)}}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 22px;border-radius:14px;border:3px solid var(--ink);font-weight:900;font-size:16px;text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .15s;white-space:nowrap;box-shadow:0 6px 0 var(--ink)}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 0 var(--ink)}
+  .btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}
+  .btn-r{background:var(--red);color:#fff}
+  .btn-m{background:var(--mustard);color:var(--ink)}
+  .btn-w{background:#fff;color:var(--ink)}
+  .btn-wa{background:var(--wa);color:#073b1c}
+  .btn-sm{padding:10px 16px;font-size:14px}
+
+  /* HERO */
+  .hero{padding:40px 0 70px;position:relative;overflow:hidden;background:repeating-linear-gradient(45deg,transparent 0 22px,rgba(179,38,30,.045) 22px 44px)}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center}
+  @media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:16px}}
+  .pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--ink);border-radius:99px;padding:6px 13px;font-weight:800;font-size:13px}
+  .dot{width:9px;height:9px;border-radius:50%;background:#16a34a;animation:pulse 1.4s infinite}
+  .dot.off{background:var(--red);animation:none}
+  @keyframes pulse{50%{opacity:.35}}
+  .hero h1{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;font-size:clamp(50px,8vw,104px);line-height:1.08;margin-bottom:18px}
+  .hero h1 .u{display:inline-block;background:var(--mustard);padding:0 12px;transform:rotate(-2deg);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}
+  .lead{font-size:18px;color:#4d3a2e;max-width:31em;margin-bottom:24px}
+  .btns{display:flex;gap:12px;flex-wrap:wrap}
+  .rep-box{position:relative;text-align:center}
+  .rep-box svg{width:100%;max-width:470px;height:auto;display:block;margin:0 auto;cursor:pointer;touch-action:manipulation}
+  .rep-box .hint{font-weight:800;font-size:14px;color:var(--muted);margin-top:4px}
+  .rep-box .meter{height:12px;max-width:320px;margin:10px auto 0;border:2px solid var(--ink);border-radius:99px;overflow:hidden;background:#fff}
+  .rep-box .meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mustard),var(--red));transition:width .3s}
+  .pleat{transform-box:fill-box;transform-origin:50% 100%;animation:pinch .35s cubic-bezier(.2,.8,.2,1.6) both}
+  @keyframes pinch{from{transform:scale(.2) translateY(10px);opacity:0}}
+  #emp.done{animation:hop .8s cubic-bezier(.2,.8,.2,1.4)}
+  @keyframes hop{30%{transform:translateY(-26px) rotate(-6deg)}60%{transform:translateY(4px) rotate(2deg)}}
+  #emp{transform-box:fill-box;transform-origin:50% 100%}
+  .steam path{animation:steam 2.4s ease-in infinite;opacity:0}
+  @keyframes steam{20%{opacity:.8}100%{transform:translateY(-40px);opacity:0}}
+
+  .ticker{background:var(--ink);color:var(--mustard);overflow:hidden;white-space:nowrap;border-top:4px solid var(--red);border-bottom:4px solid var(--red)}
+  .ticker .track{display:inline-block;padding:13px 0;animation:marq 26s linear infinite;font-family:"Alfa Slab One";font-size:22px}
+  .ticker span{margin:0 18px}
+  .ticker .s{color:#fff}
+  @keyframes marq{to{transform:translateX(-50%)}}
+
+  section{padding:96px 0;position:relative}
+  .kicker{display:inline-block;font-weight:900;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:#fff;background:var(--red);padding:5px 10px;border-radius:6px;margin-bottom:14px;transform:rotate(-1.5deg)}
+  .sub{font-size:17.5px;max-width:35em;color:var(--muted);margin-bottom:34px}
+  .reveal{opacity:0;transform:translateY(36px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .d1{transition-delay:.1s}.d2{transition-delay:.2s}
+  .card{background:#fff;border:3px solid var(--ink);border-radius:24px;box-shadow:8px 8px 0 var(--ink)}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{padding:9px 14px;border-radius:12px;border:2px solid var(--ink);background:#fff;font-weight:800;font-size:14px;cursor:pointer;color:var(--ink);transition:transform .15s,background .2s}
+  .chip:hover{transform:translateY(-2px)}
+  .chip.on{background:var(--ink);color:#fff}
+
+  /* DOCENA */
+  .doc{display:grid;grid-template-columns:1fr 1.1fr;gap:28px;align-items:start;padding:28px}
+  @media(max-width:900px){.doc{grid-template-columns:1fr;padding:18px}}
+  .flavors{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .fl{display:flex;align-items:center;gap:10px;padding:8px 10px;border:2px solid var(--ink);border-radius:14px;background:var(--paper);cursor:pointer;text-align:left;transition:transform .15s,background .15s;color:var(--ink)}
+  .fl:hover{transform:translateY(-2px);background:#fff}
+  .fl:active{transform:scale(.96)}
+  .fl svg{width:54px;height:38px;flex:none}
+  .fl b{display:block;font-size:14px;line-height:1.15}
+  .fl small{font-size:11.5px;color:var(--muted)}
+  .box{background:#c79a5c;border:3px solid var(--ink);border-radius:14px;padding:14px;position:relative;box-shadow:inset 0 0 0 6px #b5884b}
+  .box:before{content:"PIZZERÍA UGARTE · OLIVOS";position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;font-family:"Alfa Slab One";font-size:12px;padding:3px 10px;border:2px solid var(--ink);border-radius:6px;white-space:nowrap}
+  .slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+  .slot{aspect-ratio:1.35;border-radius:10px;background:rgba(0,0,0,.1);border:2px dashed rgba(38,22,15,.3);display:grid;place-items:center;position:relative;cursor:pointer}
+  .slot svg{width:96%;height:auto;animation:drop .45s cubic-bezier(.2,.8,.2,1.5) both}
+  @keyframes drop{from{transform:translateY(-60px) rotate(-20deg);opacity:0}}
+  .slot .x{position:absolute;top:2px;right:4px;font-size:11px;font-weight:900;opacity:0;transition:opacity .2s}
+  .slot:hover .x{opacity:.7}
+  .dsum{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+  .dsum .cnt{font-family:"Alfa Slab One";font-size:28px}
+  .dsum .pr{font-weight:900;font-size:18px}
+  .dsum .save{display:block;font-size:12.5px;color:var(--green);font-weight:800}
+
+  /* REPULGUE QUIZ */
+  .quiz{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;align-items:center;padding:28px;background:var(--mustard)}
+  @media(max-width:900px){.quiz{grid-template-columns:1fr;padding:20px}}
+  .quiz svg{width:100%;max-width:340px;display:block;margin:0 auto;background:var(--paper);border:3px solid var(--ink);border-radius:20px}
+  .qopts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+  .qopt{padding:14px;border:3px solid var(--ink);border-radius:14px;background:#fff;font-weight:900;font-size:15px;cursor:pointer;color:var(--ink);box-shadow:0 4px 0 var(--ink);transition:transform .1s}
+  .qopt:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+  .qopt.ok{background:#bfe8c6}
+  .qopt.bad{background:#f7c2bd;animation:no .4s}
+  @keyframes no{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  .score{font-family:"Alfa Slab One";font-size:22px}
+
+  /* CARTA */
+  .mtabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;margin-bottom:16px;scrollbar-width:none}
+  .mtabs .chip{flex:none}
+  .mlist{columns:2;column-gap:28px}
+  @media(max-width:760px){.mlist{columns:1}}
+  .mrow{break-inside:avoid;display:flex;align-items:baseline;gap:8px;padding:12px 0;border-bottom:2px dotted rgba(38,22,15,.25);animation:fade .35s both}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}}
+  .mrow b{font-size:16.5px}
+  .mrow small{display:block;color:var(--muted);font-size:13px}
+  .mrow .ld{flex:1}
+  .mrow .pr{font-weight:900;white-space:nowrap}
+  .mrow .add{flex:none;width:32px;height:32px;border-radius:10px;border:2px solid var(--ink);background:var(--mustard);font-weight:900;font-size:18px;cursor:pointer;line-height:1;color:var(--ink)}
+  .mrow .add:active{transform:scale(.9)}
+  .star{display:inline-block;background:var(--red);color:#fff;font-size:10.5px;font-weight:900;padding:2px 7px;border-radius:5px;margin-left:6px;vertical-align:middle}
+
+  /* DELIVERY */
+  .deliv{display:grid;grid-template-columns:1fr 1.15fr;gap:26px;align-items:center;padding:28px}
+  @media(max-width:900px){.deliv{grid-template-columns:1fr;padding:18px}}
+  .deliv svg{width:100%;height:auto;display:block;border:3px solid var(--ink);border-radius:18px;background:#efe3cb}
+  .eta{margin-top:16px;padding:16px 18px;border:3px dashed var(--ink);border-radius:16px;background:var(--paper)}
+  .eta b{font-family:"Alfa Slab One";font-weight:400;font-size:36px;color:var(--red);line-height:1;display:block}
+  .eta span{font-size:14.5px;color:var(--muted)}
+
+  /* RESEÑAS: TICKET */
+  .rev-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:34px;align-items:start}
+  @media(max-width:900px){.rev-grid{grid-template-columns:1fr}}
+  .printer{background:#3a2a20;border:3px solid var(--ink);border-radius:20px 20px 8px 8px;padding:16px 18px 0;max-width:360px;margin:0 auto;position:relative}
+  .printer:before{content:"";display:block;height:10px;background:#120a06;border-radius:6px;margin-bottom:-4px}
+  .paper{background:#fff;margin:0 14px;padding:18px 16px 24px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;clip-path:inset(0 0 100% 0);transition:clip-path 2.4s steps(24);position:relative}
+  .paper.print{clip-path:inset(0 0 0 0)}
+  .paper:after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:12px;background:radial-gradient(circle at 6px -2px,transparent 7px,#fff 7.5px) 0 0/12px 12px repeat-x}
+  .paper h4{text-align:center;font-size:15px;margin-bottom:4px}
+  .paper .c{text-align:center;color:#666;font-size:12px;margin-bottom:10px}
+  .paper .ln{display:flex;justify-content:space-between;gap:8px;padding:3px 0}
+  .paper hr{border:0;border-top:2px dashed #999;margin:10px 0}
+  .paper .tot{font-weight:900;font-size:16px}
+  .bigscore{font-family:"Alfa Slab One";font-size:clamp(90px,14vw,150px);line-height:.9;color:var(--red)}
+  .summary{margin-top:20px;padding:20px 22px;font-size:16.5px}
+  .summary b{color:var(--red)}
+
+  .info{display:grid;grid-template-columns:1fr 1.2fr;gap:24px}
+  @media(max-width:900px){.info{grid-template-columns:1fr}}
+  .status{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:14px;border:2px solid var(--ink);margin-bottom:14px;font-weight:700;font-size:14.5px}
+  .status.si{background:#dcfce7}.status.no{background:#fbe0dd}
+  .status b{display:block;font-size:16px}
+  .hours{width:100%;border-collapse:collapse;font-size:15px}
+  .hours td{padding:8px 0;border-bottom:2px dotted rgba(38,22,15,.2)}
+  .hours td:last-child{text-align:right;font-weight:800}
+  .hours tr.today td{color:var(--red)}
+  .map{border:3px solid var(--ink);border-radius:24px;overflow:hidden;min-height:380px;box-shadow:8px 8px 0 var(--ink)}
+  .map iframe{width:100%;height:100%;min-height:380px;border:0;display:block}
+
+  .final{text-align:center;background:var(--red);color:#fff;padding:110px 0}
+  .final h2{font-size:clamp(50px,9vw,110px)}
+  footer{font-size:13.5px;padding:24px 0 110px;color:var(--muted)}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+  /* CARRITO */
+  .sheet-bg{position:fixed;inset:0;background:rgba(38,22,15,.5);z-index:80;opacity:0;pointer-events:none;transition:opacity .3s}
+  .sheet-bg.show{opacity:1;pointer-events:auto}
+  .sheet{position:fixed;left:50%;bottom:0;width:min(560px,100%);transform:translate(-50%,105%);z-index:81;background:var(--paper);border:3px solid var(--ink);border-bottom:0;border-radius:24px 24px 0 0;padding:22px 20px 26px;transition:transform .45s cubic-bezier(.2,.8,.2,1.1);max-height:86vh;overflow:auto}
+  .sheet.show{transform:translate(-50%,0)}
+  .sheet h3{font-family:"Alfa Slab One";font-weight:400;font-size:28px;margin-bottom:10px}
+  .crow{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:2px dotted rgba(38,22,15,.2)}
+  .crow .q{display:flex;align-items:center;gap:6px}
+  .crow .q button{width:28px;height:28px;border-radius:8px;border:2px solid var(--ink);background:#fff;font-weight:900;cursor:pointer;color:var(--ink)}
+  .crow .nm{flex:1;font-weight:700}
+  .crow .pr{font-weight:900}
+  .modes{display:flex;gap:8px;margin:14px 0}
+  .ctot{display:flex;justify-content:space-between;font-family:"Alfa Slab One";font-size:26px;margin:10px 0 14px}
+  .float-cart{position:fixed;left:50%;bottom:16px;transform:translate(-50%,160%);z-index:70;transition:transform .45s cubic-bezier(.2,.8,.2,1.3)}
+  .float-cart.show{transform:translate(-50%,0)}
+  .toast{position:fixed;left:50%;top:80px;transform:translate(-50%,-30px);opacity:0;z-index:96;background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;font-weight:800;font-size:14px;transition:all .3s;pointer-events:none;max-width:90vw;text-align:center}
+  .toast.show{transform:translate(-50%,0);opacity:1}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.paper{clip-path:none}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div class="demo-bar"><b>Demo de propuesta</b> · Página de ejemplo hecha para Restaurant Ugarte. Carta y precios de muestra.</div>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo"><b>Ugarte</b><small>Pizzería · Bodegón · Olivos</small></a>
+    <button class="cart-btn" id="cartBtn">🛵 Mi pedido <span class="n" id="cartN">0</span></button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="pills">
+        <span class="pill"><span class="dot" id="heroDot"></span><span id="heroStatus">Olivos</span></span>
+        <span class="pill">⭐ 4,3 · 1.840 reseñas</span>
+      </div>
+      <h1>Empanadas,<br>pizza y <span class="u">bodegón</span></h1>
+      <p class="lead">El clásico de Marcelino Ugarte: empanadas de carne, milanesa napolitana con puré, alfajor de lomo y pizzas. Al salón, para retirar o a tu casa.</p>
+      <div class="btns">
+        <a href="#docena" class="btn btn-r">Armá tu docena</a>
+        <a href="#carta" class="btn btn-w">Ver la carta</a>
+      </div>
+    </div>
+    <div class="rep-box">
+      <svg id="repSvg" viewBox="0 0 420 300" role="img" aria-label="Empanada para repulgar"></svg>
+      <div class="meter"><i id="repMeter"></i></div>
+      <p class="hint" id="repHint">👆 Tocá la empanada para hacerle el repulgue</p>
+    </div>
+  </div>
+</header>
+
+<div class="ticker"><div class="track" id="ticker"></div></div>
+
+<section id="docena">
+  <div class="wrap">
+    <span class="kicker reveal">La caja</span>
+    <h2 class="reveal d1">Armá tu <span class="r">docena</span></h2>
+    <p class="sub reveal d2">Tocá los sabores y van cayendo en la caja. La docena sale más barata que por unidad. Las empanadas aparecen en 75 reseñas.</p>
+    <div class="card doc reveal">
+      <div class="flavors" id="flavors"></div>
+      <div>
+        <div class="box"><div class="slots" id="slots"></div></div>
+        <div class="dsum">
+          <div><span class="cnt" id="dCnt">0/12</span><span class="save" id="dSave"></span></div>
+          <div style="text-align:right"><span class="pr" id="dPr">$0</span></div>
+        </div>
+        <div class="btns" style="margin-top:14px">
+          <button class="btn btn-r btn-sm" id="dAdd">Sumar al pedido</button>
+          <button class="btn btn-w btn-sm" id="dFill">Completar al azar</button>
+          <button class="btn btn-w btn-sm" id="dClear">Vaciar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="card quiz reveal">
+      <svg id="qSvg" viewBox="0 0 300 200"></svg>
+      <div>
+        <span class="kicker" style="background:var(--ink)">Juego</span>
+        <h2 style="font-size:clamp(34px,5vw,56px)">¿De qué es este <span style="color:#fff;-webkit-text-stroke:2px var(--ink)">repulgue?</span></h2>
+        <p style="font-weight:600">Cada sabor tiene su cierre. ¿Lo adivinás?</p>
+        <div class="qopts" id="qopts"></div>
+        <div class="score" id="qScore">0 de 0</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="carta" style="padding-top:20px">
+  <div class="wrap">
+    <span class="kicker reveal">La carta</span>
+    <h2 class="reveal d1">Cocina de <span class="r">bodegón</span></h2>
+    <p class="sub reveal d2">Tocá el + para sumar al pedido. La milanesa napolitana aparece en 22 reseñas y el puré en 13.</p>
+    <div class="mtabs" id="mtabs"></div>
+    <div class="mlist" id="mlist"></div>
+    <p style="font-size:12.5px;color:var(--muted);margin-top:14px">Precios de muestra para la demo.</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <span class="kicker reveal">Delivery</span>
+    <h2 class="reveal d1">¿Llega a <span class="r">tu casa?</span></h2>
+    <div class="card deliv reveal">
+      <div>
+        <p style="font-weight:700;margin-bottom:12px">Elegí tu barrio:</p>
+        <div class="chips" id="barrios"></div>
+        <div class="eta" id="eta"></div>
+      </div>
+      <svg id="dSvg" viewBox="0 0 440 280"></svg>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap rev-grid">
+    <div>
+      <span class="kicker reveal">Lo que dicen</span>
+      <div class="bigscore reveal d1">4,3<span style="font-size:.4em">★</span></div>
+      <p class="reveal d2" style="font-weight:800;font-size:18px">1.840 reseñas en Google</p>
+      <div class="card summary reveal">💬 En resumen: <b>empanadas</b> que se piden una y otra vez, <b>porciones abundantes</b>, cocina casera de <b>bodegón</b> y un delivery que suele llegar caliente.</div>
+    </div>
+    <div class="printer reveal d1">
+      <div class="paper" id="paper">
+        <h4>UGARTE · OLIVOS</h4>
+        <div class="c">Lo más pedido en las reseñas</div>
+        <div id="tlines"></div>
+        <hr>
+        <div class="ln tot"><span>TOTAL RESEÑAS</span><span>1.840</span></div>
+        <div class="c" style="margin-top:8px">¡Gracias por elegirnos!</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" style="padding-top:0">
+  <div class="wrap">
+    <span class="kicker reveal">Dónde estamos</span>
+    <h2 class="reveal d1">Marcelino <span class="r">Ugarte 1874</span></h2>
+    <div class="info">
+      <div class="card reveal" style="padding:24px">
+        <div class="status" id="status"></div>
+        <table class="hours" id="hours"></table>
+        <p style="margin-top:16px">📍 <b>Gdor. Marcelino Ugarte 1874, Olivos</b><br>📞 <a href="tel:+541147110595"><b>011 4711-0595</b></a></p>
+        <p style="margin-top:4px;font-size:14px;color:var(--muted)">Salón · Retiro en la puerta · Delivery</p>
+        <div class="btns" style="margin-top:16px">
+          <a class="btn btn-r btn-sm" href="tel:+541147110595">Llamar</a>
+          <a class="btn btn-w btn-sm" href="https://www.google.com/maps/dir/?api=1&destination=Restaurant+Ugarte+Marcelino+Ugarte+1874+Olivos" target="_blank" rel="noopener">Cómo llegar</a>
+        </div>
+      </div>
+      <div class="map reveal d1"><iframe loading="lazy" title="Mapa" src="https://maps.google.com/maps?q=Restaurant%20Ugarte%2C%20Gdor.%20Marcelino%20Ugarte%201874%2C%20Olivos&z=16&output=embed"></iframe></div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2 class="reveal">¿Hoy pedimos<br><span class="m">empanadas?</span></h2>
+    <p class="reveal d1" style="font-size:18px;margin:20px auto 30px;max-width:28em;color:#ffd9c9">Mediodía y noche, todos los días. Al salón, para retirar o a tu casa.</p>
+    <a href="#docena" class="btn btn-m reveal d2">Armar mi docena →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© Restaurant Ugarte · Gdor. Marcelino Ugarte 1874, Olivos</span>
+    <span>Demo diseñada por <b>[Tu nombre]</b></span>
+  </div>
+</footer>
+
+<button class="btn btn-r float-cart" id="floatCart">🛵 Ver mi pedido · <span id="floatTot">$0</span></button>
+<div class="sheet-bg" id="sheetBg"></div>
+<div class="sheet" id="sheet">
+  <h3>Tu pedido</h3>
+  <div id="cRows"></div>
+  <div class="modes chips" id="cModes"></div>
+  <div class="ctot"><span>Total</span><span id="cTot">$0</span></div>
+  <div class="btns" style="flex-direction:column">
+    <button class="btn btn-wa" id="cWa">Pedir por WhatsApp</button>
+    <button class="btn btn-w" id="cCall">Copiar pedido y llamar</button>
+  </div>
+  <p style="font-size:12px;color:var(--muted);margin-top:10px;text-align:center">Precios de muestra. El local confirma el total y la demora.</p>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+  // Ugarte solo muestra un fijo (011 4711-0595). Si tienen WhatsApp, completar acá (ej. "5491112345678")
+  const WA = "";
+  const TEL = "+541147110595";
+  const $ = id => document.getElementById(id);
+  const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fmt = n => "$" + Math.round(n).toLocaleString("es-AR");
+  let toastT;
+  function toast(t){ const x=$("toast"); x.textContent=t; x.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>x.classList.remove("show"),2300); }
+  const nowBA = () => new Date(new Date().toLocaleString("en-US",{timeZone:"America/Argentina/Buenos_Aires"}));
+
+  /* ---------- Empanadas: cada sabor con su repulgue ---------- */
+  const FLAV=[
+    {k:"carne",n:"Carne",d:"Cortada a cuchillo",style:"trenza",mark:null},
+    {k:"picante",n:"Carne picante",d:"Con ají molido",style:"trenza",mark:"#c0392b"},
+    {k:"pollo",n:"Pollo",d:"Con morrón",style:"pellizco",mark:null},
+    {k:"jyq",n:"Jamón y queso",d:"Muzza y jamón cocido",style:"tenedor",mark:null},
+    {k:"humita",n:"Humita",d:"Choclo cremoso",style:"pastel",mark:null},
+    {k:"cyq",n:"Cebolla y queso",d:"Con orégano",style:"corte",mark:null},
+    {k:"verdura",n:"Verdura",d:"Acelga y salsa blanca",style:"sesamo",mark:null},
+    {k:"frita",n:"Carne frita",d:"De las que piden en las reseñas",style:"frita",mark:null}
+  ];
+  const UNIT=1900, DOZEN=19900;
+  function empSVG(f,scale){
+    const W=120,H=80; const fill=f.style==="frita"?"#d99a4a":"#e9b872", edge=f.style==="frita"?"#a8652a":"#c98a3e";
+    let s=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg"><ellipse cx="60" cy="74" rx="48" ry="5" fill="rgba(0,0,0,.15)"/>`;
+    s+=`<path d="M8 66 Q8 14 60 12 Q112 14 112 66 Z" fill="${fill}" stroke="${edge}" stroke-width="3"/>`;
+    s+=`<path d="M22 54 Q60 30 98 54" stroke="#fff" stroke-opacity=".35" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+    if(f.style==="trenza"||f.style==="frita"){ for(let i=0;i<11;i++){ const t=i/10, a=Math.PI*(1-t); const x=60+Math.cos(a)*50, y=66-Math.sin(a)*52; s+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="6" ry="4" fill="${edge}" transform="rotate(${(-90+180*t).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`; } }
+    if(f.style==="pellizco"){ for(let i=0;i<5;i++){ const x=24+i*18; s+=`<path d="M${x} 16 l4 -8 l4 8" fill="${edge}"/>`; } s+=`<path d="M8 66 Q8 14 60 12 Q112 14 112 66" fill="none" stroke="${edge}" stroke-width="6"/>`; }
+    if(f.style==="tenedor"){ s+=`<path d="M8 66 Q8 14 60 12 Q112 14 112 66" fill="none" stroke="${edge}" stroke-width="10" stroke-dasharray="2 5"/>`; }
+    if(f.style==="pastel"){ s+=`<path d="M60 12 L60 4 M48 14 L44 6 M72 14 L76 6" stroke="${edge}" stroke-width="4" stroke-linecap="round"/><path d="M8 66 Q8 14 60 12 Q112 14 112 66" fill="none" stroke="${edge}" stroke-width="7"/>`; }
+    if(f.style==="corte"){ s+=`<path d="M8 66 Q8 14 60 12 Q112 14 112 66" fill="none" stroke="${edge}" stroke-width="7"/><path d="M44 40 h32" stroke="#8a5a26" stroke-width="5" stroke-linecap="round"/>`; }
+    if(f.style==="sesamo"){ s+=`<path d="M8 66 Q8 14 60 12 Q112 14 112 66" fill="none" stroke="${edge}" stroke-width="7"/>`; [[40,40],[56,32],[70,44],[84,36],[50,50],[66,54],[78,52]].forEach(([x,y])=>s+=`<ellipse cx="${x}" cy="${y}" rx="2.2" ry="1.2" fill="#fff6dc"/>`); }
+    if(f.mark) s+=`<circle cx="60" cy="40" r="7" fill="${f.mark}" stroke="#7a1d14" stroke-width="2"/>`;
+    if(f.style==="frita") [[34,46],[86,46],[60,30]].forEach(([x,y])=>s+=`<circle cx="${x}" cy="${y}" r="2.5" fill="#f5cf8a"/>`);
+    return s+"</svg>";
+  }
+
+  /* ---------- Hero: repulgue interactivo ---------- */
+  const PLEATS=14; let pleats=0, baked=false;
+  function drawRep(){
+    let s=`<defs><radialGradient id="oven"><stop offset="0" stop-color="#ffcf6b" stop-opacity=".9"/><stop offset="1" stop-color="#ffcf6b" stop-opacity="0"/></radialGradient></defs>
+      <ellipse cx="210" cy="270" rx="170" ry="16" fill="rgba(38,22,15,.15)"/>
+      <circle cx="210" cy="160" r="150" fill="url(#oven)" id="glow" opacity="0"/>
+      <g id="emp">
+        <path d="M40 250 Q40 60 210 52 Q380 60 380 250 Z" fill="#e9b872" stroke="#c98a3e" stroke-width="6" id="dough"/>
+        <path d="M80 210 Q210 120 340 210" stroke="#fff" stroke-opacity=".35" stroke-width="14" fill="none" stroke-linecap="round"/>
+        <g id="pleats"></g>
+      </g>
+      <g class="steam" id="steamG" opacity="0"><path d="M170 40 q-10 -14 0 -28 q10 -14 0 -28" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M210 34 q-10 -14 0 -28 q10 -14 0 -28" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" style="animation-delay:.6s"/><path d="M250 40 q-10 -14 0 -28 q10 -14 0 -28" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" style="animation-delay:1.2s"/></g>`;
+    $("repSvg").innerHTML=s;
+  }
+  function addPleat(){
+    if(baked){ resetRep(); return; }
+    const i=pleats; if(i>=PLEATS) return;
+    const t=i/(PLEATS-1), a=Math.PI*(1-t); const x=210+Math.cos(a)*170, y=250-Math.sin(a)*196;
+    const g=document.createElementNS("http://www.w3.org/2000/svg","g"); g.setAttribute("class","pleat");
+    g.innerHTML=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="20" ry="13" fill="#c98a3e" stroke="#a8652a" stroke-width="3" transform="rotate(${(-90+180*t).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`;
+    $("pleats").appendChild(g); pleats++;
+    $("repMeter").style.width=(pleats/PLEATS*100)+"%";
+    const msgs=["¡Eso!","Va quedando…","Un pellizco más","Mirá ese repulgue","Casi…"];
+    $("repHint").textContent = pleats<PLEATS ? `${pleats}/${PLEATS} · ${msgs[pleats%msgs.length]}` : "🔥 ¡Al horno!";
+    if(pleats===PLEATS) bake();
+  }
+  function bake(){
+    baked=true;
+    $("dough").setAttribute("fill","#d9913d"); $("glow").setAttribute("opacity","1");
+    const e=$("emp"); e.classList.remove("done"); void e.getBoundingClientRect(); e.classList.add("done");
+    setTimeout(()=>{ $("glow").setAttribute("opacity","0"); $("steamG").setAttribute("opacity","1"); $("repHint").textContent="¡Lista! Ahora armá tu docena 👇 (tocá para hacer otra)"; toast("🥟 ¡Empanada lista!"); },900);
+  }
+  function resetRep(){ pleats=0; baked=false; drawRep(); $("repMeter").style.width="0"; $("repHint").textContent="👆 Tocá la empanada para hacerle el repulgue"; }
+  drawRep();
+  $("repSvg").addEventListener("click",addPleat);
+  if(!RM){ let k=0; const auto=setInterval(()=>{ if(k++>=4||pleats>4){ clearInterval(auto); return; } addPleat(); },350); }
+
+  $("ticker").innerHTML=Array(3).fill(["Empanadas de carne","★","Milanesa napolitana con puré","★","Alfajor de lomo","★","Pizzas","★","Delivery en Olivos","★"]).flat().map(x=>`<span class="${x==="★"?"s":""}">${x}</span>`).join("");
+
+  /* ---------- Carrito ---------- */
+  const cart={};
+  let mode=1;
+  function addCart(name,price,q=1){ cart[name]=cart[name]||{p:price,q:0}; cart[name].q+=q; renderCart(); const b=$("cartBtn"); b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump"); }
+  function cartTotal(){ return Object.values(cart).reduce((s,c)=>s+c.p*c.q,0); }
+  function renderCart(){
+    const n=Object.values(cart).reduce((s,c)=>s+c.q,0);
+    $("cartN").textContent=n; $("floatTot").textContent=fmt(cartTotal()); $("floatCart").classList.toggle("show",n>0);
+    $("cRows").innerHTML=n?Object.entries(cart).map(([k,c])=>`<div class="crow"><div class="q"><button data-k="${k}" data-d="-1">−</button><b>${c.q}</b><button data-k="${k}" data-d="1">+</button></div><span class="nm">${k}</span><span class="pr">${fmt(c.p*c.q)}</span></div>`).join(""):`<p style="color:var(--muted)">Todavía no sumaste nada.</p>`;
+    $("cModes").innerHTML=["Retiro en el local","Delivery","Como en el salón"].map((m,i)=>`<button class="chip ${i===mode?"on":""}" data-i="${i}">${m}</button>`).join("");
+    $("cTot").textContent=fmt(cartTotal());
+  }
+  $("cRows").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; const c=cart[b.dataset.k]; c.q+=+b.dataset.d; if(c.q<=0) delete cart[b.dataset.k]; renderCart(); });
+  $("cModes").addEventListener("click",e=>{ const b=e.target.closest(".chip"); if(b){ mode=+b.dataset.i; renderCart(); } });
+  function openSheet(o){ $("sheet").classList.toggle("show",o); $("sheetBg").classList.toggle("show",o); }
+  $("cartBtn").onclick=()=>openSheet(true); $("floatCart").onclick=()=>openSheet(true); $("sheetBg").onclick=()=>openSheet(false);
+  function orderText(){ return `Hola Ugarte! Quiero hacer un pedido:\n\n`+Object.entries(cart).map(([k,c])=>`• ${c.q}x ${k}`).join("\n")+`\n\nTotal aprox.: ${fmt(cartTotal())}\nModalidad: ${["Retiro en el local","Delivery","Como en el salón"][mode]}`; }
+  $("cWa").onclick=()=>{ if(!Object.keys(cart).length){ toast("Sumá algo al pedido 🥟"); return; } if(WA) window.open(`https://wa.me/${WA}?text=${encodeURIComponent(orderText())}`,"_blank"); else toast("Acá va el WhatsApp de Ugarte 📲"); };
+  $("cCall").onclick=()=>{ const t=orderText(); if(navigator.clipboard) navigator.clipboard.writeText(t).catch(()=>{}); toast("📋 Pedido copiado. Te llevamos a llamar"); setTimeout(()=>location.href="tel:"+TEL,800); };
+
+  /* ---------- Docena ---------- */
+  const box=[];
+  $("flavors").innerHTML=FLAV.map((f,i)=>`<button class="fl" data-i="${i}">${empSVG(f)}<span><b>${f.n}</b><small>${f.d}</small></span></button>`).join("");
+  function renderBox(){
+    $("slots").innerHTML=Array.from({length:12},(_,i)=>box[i]!==undefined?`<div class="slot" data-i="${i}">${empSVG(FLAV[box[i]])}<span class="x">✕</span></div>`:`<div class="slot"></div>`).join("");
+    const n=box.length, dz=Math.floor(n/12), rest=n%12, price=dz*DOZEN+rest*UNIT;
+    $("dCnt").textContent=`${n}/12`; $("dPr").textContent=fmt(price);
+    $("dSave").textContent= n===12 ? `¡Docena! Ahorrás ${fmt(12*UNIT-DOZEN)}` : n>=6 ? `Te faltan ${12-n} para precio de docena` : `${fmt(UNIT)} c/u · docena ${fmt(DOZEN)}`;
+  }
+  $("flavors").addEventListener("click",e=>{ const b=e.target.closest(".fl"); if(!b) return; if(box.length>=12){ toast("¡Caja llena! Sumala al pedido 🥟"); return; } box.push(+b.dataset.i); renderBox(); if(box.length===12) toast("🎉 ¡Docena completa!"); });
+  $("slots").addEventListener("click",e=>{ const s=e.target.closest(".slot[data-i]"); if(!s) return; box.splice(+s.dataset.i,1); renderBox(); });
+  $("dFill").onclick=()=>{ while(box.length<12) box.push((Math.random()*FLAV.length)|0); renderBox(); toast("🎲 ¡Docena sorpresa!"); };
+  $("dClear").onclick=()=>{ box.length=0; renderBox(); };
+  $("dAdd").onclick=()=>{
+    if(!box.length){ toast("Elegí al menos una empanada"); return; }
+    const c={}; box.forEach(i=>c[i]=(c[i]||0)+1);
+    const n=box.length, full=n===12;
+    Object.entries(c).forEach(([i,q])=>addCart(`Empanada de ${FLAV[i].n.toLowerCase()}`, full?DOZEN/12:UNIT, q));
+    box.length=0; renderBox(); toast(`🥟 ${n} empanadas al pedido`);
+  };
+  renderBox();
+
+  /* ---------- Quiz de repulgues ---------- */
+  let qa=0, qok=0, cur=0, locked=false;
+  function newQ(){
+    locked=false; cur=(Math.random()*FLAV.length)|0;
+    $("qSvg").innerHTML=`<g transform="translate(30 30) scale(2)">${empSVG(FLAV[cur]).replace(/^<svg[^>]*>/,"").replace(/<\/svg>$/,"")}</g>`;
+    const opts=[cur]; while(opts.length<4){ const r=(Math.random()*FLAV.length)|0; if(!opts.includes(r)) opts.push(r); }
+    opts.sort(()=>Math.random()-.5);
+    $("qopts").innerHTML=opts.map(o=>`<button class="qopt" data-i="${o}">${FLAV[o].n}</button>`).join("");
+  }
+  $("qopts").addEventListener("click",e=>{ const b=e.target.closest(".qopt"); if(!b||locked) return; locked=true; qa++;
+    if(+b.dataset.i===cur){ b.classList.add("ok"); qok++; toast("¡Bien! Sabés de empanadas 👏"); } else { b.classList.add("bad"); [...$("qopts").children].find(x=>+x.dataset.i===cur).classList.add("ok"); toast(`Era ${FLAV[cur].n.toLowerCase()} 😅`); }
+    $("qScore").textContent=`${qok} de ${qa}`+(qa>=3&&qok===qa?" · ¡Maestro empanadero!":"");
+    setTimeout(newQ,1300); });
+  newQ();
+
+  /* ---------- Carta ---------- */
+  const MENU={
+    "Empanadas":[["Empanada de carne","Cortada a cuchillo, al horno",1900,1],["Empanada de carne frita","Como las de antes",2100,0],["Docena surtida","Elegí los sabores arriba",19900,0]],
+    "Pizzas":[["Muzzarella","Grande, 8 porciones",15900,0],["Napolitana con provolone","Tomate, ajo y provolone",19500,1],["Fugazzeta","Rellena de muzza",18900,0],["Pan de pizza","Para picar",6900,0]],
+    "Minutas":[["Milanesa napolitana con puré","La que más se nombra",21900,1],["Milanesa con papas fritas","De ternera",18900,0],["Suprema a la Maryland","Con banana y choclo",20900,0],["Merluza a la romana con puré","Rebozada",17900,0]],
+    "De la casa":[["Alfajor de lomo","El plato estrella",24900,1],["Carne al horno con papas","Para compartir",22900,0],["Pollo a la Marsala","Con salsa de vino",20900,0],["Mollejas","A la parrilla",19900,0],["Pastel de papas","Gratinado",16900,0],["Matambre a la pizza","Con fritas",21900,0]],
+    "Postres":[["Flan mixto","Dulce de leche y crema",6500,0],["Tiramisú","Casero",7500,0],["Mousse de chocolate","",6900,0]]
+  };
+  let mt="Minutas";
+  function renderMenu(){
+    $("mtabs").innerHTML=Object.keys(MENU).map(k=>`<button class="chip ${k===mt?"on":""}" data-k="${k}">${k}</button>`).join("");
+    $("mlist").innerHTML=MENU[mt].map((m,i)=>`<div class="mrow" style="animation-delay:${i*.05}s"><div class="ld"><b>${m[0]}${m[3]?'<span class="star">POPULAR</span>':""}</b>${m[1]?`<small>${m[1]}</small>`:""}</div><span class="pr">${fmt(m[2])}</span><button class="add" data-n="${m[0]}" data-p="${m[2]}" aria-label="Sumar">+</button></div>`).join("");
+  }
+  $("mtabs").addEventListener("click",e=>{ const b=e.target.closest(".chip"); if(b){ mt=b.dataset.k; renderMenu(); } });
+  $("mlist").addEventListener("click",e=>{ const b=e.target.closest(".add"); if(!b) return; addCart(b.dataset.n,+b.dataset.p); toast("➕ "+b.dataset.n); });
+  renderMenu();
+
+  /* ---------- Delivery ---------- */
+  const BARRIOS=[["Olivos",1.2,"25–35"],["Vicente López",2.4,"30–40"],["La Lucila",2.6,"30–40"],["Florida",3,"35–45"],["Munro",3.6,"40–50"],["Martínez",4.2,"40–55"]];
+  let br=0;
+  function drawDeliv(user){
+    const [n,km,t]=BARRIOS[br];
+    $("barrios").innerHTML=BARRIOS.map((b,i)=>`<button class="chip ${i===br?"on":""}" data-i="${i}">${b[0]}</button>`).join("");
+    $("eta").innerHTML=`<b>${t} min</b><span>A ${n}, unos ${km.toString().replace(".",",")} km · Envío aprox. ${fmt(1500+Math.round(km*600/100)*100)}</span>`;
+    const ex=60+Math.min(1,km/4.2)*320;
+    let houses=""; for(let i=0;i<9;i++){ const x=20+i*48; houses+=`<rect x="${x}" y="${i%2?40:30}" width="34" height="${i%2?50:60}" fill="${["#e8a33d","#d9c4a3","#b3261e","#f2e4c9"][i%4]}" stroke="#26160f" stroke-width="2"/><rect x="${x+8}" y="${(i%2?52:44)}" width="8" height="8" fill="#fff8e6" stroke="#26160f" stroke-width="1.5"/>`; }
+    let trees=""; for(let i=0;i<7;i++){ const x=40+i*62; trees+=`<circle cx="${x}" cy="226" r="14" fill="#2f5d3a"/><rect x="${x-2}" y="236" width="4" height="12" fill="#5b3d26"/>`; }
+    $("dSvg").innerHTML=`${houses}
+      <rect x="0" y="120" width="440" height="70" fill="#6b625a"/>
+      <path d="M0 155 H440" stroke="#f2e4c9" stroke-width="4" stroke-dasharray="18 14"/>
+      <rect x="0" y="112" width="440" height="8" fill="#d9c4a3"/><rect x="0" y="190" width="440" height="8" fill="#d9c4a3"/>
+      ${trees}
+      <g><rect x="20" y="68" width="70" height="44" fill="#b3261e" stroke="#26160f" stroke-width="3"/><text x="55" y="95" text-anchor="middle" font-family="Alfa Slab One,Georgia,serif" font-size="13" fill="#fff">UGARTE</text></g>
+      <g transform="translate(${ex} 96)"><path d="M0 24 L0 0 L14 -12 L28 0 L28 24z" fill="#fff8e6" stroke="#26160f" stroke-width="3"/><rect x="10" y="10" width="8" height="14" fill="#e8a33d"/><text x="14" y="-18" text-anchor="middle" font-size="18">🏠</text></g>
+      <g id="moto"><text font-size="34" x="0" y="0">🛵</text></g>`;
+    const moto=$("moto"); const x0=70, y=150;
+    if(RM){ moto.setAttribute("transform",`translate(${ex-10} ${y}) scale(-1 1)`); return; }
+    const t0=performance.now(), D=1400+km*300;
+    (function f(tm){ const k=Math.min(1,(tm-t0)/D), e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2, x=x0+(ex-10-x0)*e; moto.setAttribute("transform",`translate(${x+34} ${y+Math.sin(tm/60)*1.5}) scale(-1 1)`); if(k<1) requestAnimationFrame(f); else if(user) toast(`🛵 ¡Llegó a ${n}!`); })(t0);
+  }
+  $("barrios").addEventListener("click",e=>{ const b=e.target.closest(".chip"); if(b){ br=+b.dataset.i; drawDeliv(true); } });
+  let dSeen=false; new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting&&!dSeen){ dSeen=true; drawDeliv(); } }),{threshold:.4}).observe($("dSvg"));
+  drawDeliv();
+
+  /* ---------- Ticket de reseñas ---------- */
+  const WORDS=[["Empanadas",75],["Milanesa napolitana",22],["Carta",18],["Puré",13],["Bodegón",11],["Cocina",10],["Locro",6],["Merluza",5],["Suprema",5]];
+  $("tlines").innerHTML=WORDS.map(w=>`<div class="ln"><span>${w[0]}</span><span>x${w[1]}</span></div>`).join("");
+  new IntersectionObserver((es,o)=>es.forEach(e=>{ if(e.isIntersecting){ $("paper").classList.add("print"); o.disconnect(); } }),{threshold:.3}).observe(document.querySelector(".printer"));
+
+  /* ---------- Horarios ---------- */
+  const DN=["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
+  const SH=[[660,930],[1170,1410]];
+  const hm=m=>`${Math.floor(m/60)}:${String(m%60).padStart(2,"0")}`;
+  function renderHours(){
+    const n=nowBA(), d=n.getDay(), m=n.getHours()*60+n.getMinutes();
+    $("hours").innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr class="${i===d?"today":""}"><td>${DN[i]}${i===d?" · hoy":""}</td><td>11:00–15:30 · 19:30–23:30</td></tr>`).join("");
+    const cur=SH.find(s=>m>=s[0]&&m<s[1]);
+    if(cur){ $("status").className="status si"; $("status").innerHTML=`<span style="font-size:22px">🔥</span><div><b>Abierto · horno prendido</b>Cierra a las ${hm(cur[1])}</div>`; $("heroDot").classList.remove("off"); $("heroStatus").textContent="Abierto ahora · Olivos"; }
+    else { const nx=SH.find(s=>m<s[0]); const at=nx?`hoy a las ${hm(nx[0])}`:"mañana a las 11:00";
+      $("status").className="status no"; $("status").innerHTML=`<span style="font-size:22px">🌙</span><div><b>Ahora cerrado</b>Abrimos ${at}</div>`; $("heroDot").classList.add("off"); $("heroStatus").textContent=`Abre ${at}`; }
+  }
+  renderHours(); setInterval(renderHours,60000);
+
+  /* ---------- Varios ---------- */
+  renderCart();
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }),{threshold:.12});
+  document.querySelectorAll(".reveal").forEach(x=>io.observe(x));
+  function onScroll(){ const h=document.documentElement.scrollHeight-innerHeight; $("progress").style.width=(scrollY/h*100)+"%"; }
+  addEventListener("scroll",onScroll,{passive:true}); onScroll();
+</script>
+</body>
+</html>
